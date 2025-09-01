@@ -1,0 +1,65 @@
+/* Reset de standaard browserstijlen */
+body {
+  margin: 0;
+  overflow: hidden; /* Voorkom scrollbalken */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Splash screen als een laag over het hele scherm */
+#splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: black; /* Een zwarte achtergrond voor contrast */
+  z-index: 99;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition: opacity 1s ease;
+}
+
+#splash-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white; /* Zorgt ervoor dat de tekst zichtbaar is op een zwarte achtergrond */
+}
+
+#splash-text {
+  font-size: 5.5vw; /* Aangepaste lettergrootte */
+  font-weight: bold;
+  text-transform: uppercase;
+  user-select: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#loading-bar-container {
+    width: 200px;
+    height: 10px;
+    border: 1px solid white;
+    margin-top: 20px;
+    display: none; /* Standaard onzichtbaar */
+}
+
+#loading-bar {
+    height: 100%;
+    width: 0; /* Begint met 0 breedte */
+    background-color: white;
+    transition: width 0.2s; /* Soepele overgang bij het laden */
+}
+
+#loading-status {
+    margin-top: 10px;
+    opacity: 0; /* Standaard onzichtbaar */
+    transition: opacity 0.5s;
+}
+
+/* Verberg het canvas in het begin */
+#game-canvas {
+    display: none;
+}
